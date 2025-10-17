@@ -1,0 +1,78 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+function Home() {
+  return (
+    <div>
+      <h1>Welcome to Home Page</h1>
+      <p>This is the main landing page of the website.</p>
+    </div>
+  );
+}
+
+function Courses() {
+  return (
+    <div>
+      <h1>Courses</h1>
+      <ul>
+        <li>React Fundamentals</li>
+        <li>Node.js Basics</li>
+        <li>Python for Beginners</li>
+      </ul>
+    </div>
+  );
+}
+
+function Contact() {
+  return (
+    <div>
+      <h1>Contact Us</h1>
+      <p>Email: support@example.com</p>
+      <p>Phone: +91 98765 43210</p>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <div>
+        {/* Navigation Bar */}
+        <nav style={styles.nav}>
+          <Link to="/" style={styles.link}>Home</Link>
+          <Link to="/courses" style={styles.link}>Courses</Link>
+          <Link to="/contact" style={styles.link}>Contact</Link>
+        </nav>
+
+        {/* Page Routes */}
+        <div style={styles.content}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+        </div>
+      </div>
+    </BrowserRouter>
+  );
+}
+
+const styles = {
+  nav: {
+    backgroundColor: "#282c34",
+    padding: "1rem",
+    display: "flex",
+    gap: "1.5rem",
+  },
+  link: {
+    color: "white",
+    textDecoration: "none",
+    fontWeight: "bold",
+  },
+  content: {
+    padding: "2rem",
+    fontFamily: "Arial, sans-serif",
+  },
+};
+
+export default App;
